@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useEffect, useRef } from "react";
+import { useFormStatus } from "react-dom";
 import { generateSeoAction, type SeoGeneratorState } from "@/app/actions/generateSeo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Copy, Sparkles } from "lucide-react";
-import { useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 const initialState: SeoGeneratorState = {
@@ -27,7 +27,7 @@ function SubmitButton() {
 }
 
 export function SeoGenerator() {
-  const [state, formAction] = useFormState(generateSeoAction, initialState);
+  const [state, formAction] = useActionState(generateSeoAction, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

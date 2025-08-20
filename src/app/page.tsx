@@ -10,21 +10,21 @@ import { cn } from '@/lib/utils';
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between border-b">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
           <Wind className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg">Edwuma Sites</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-          <Link href="#features" className="hover:text-primary transition-colors" prefetch={false}>Features</Link>
-          <Link href="#how-it-works" className="hover:text-primary transition-colors" prefetch={false}>How It Works</Link>
-          <Link href="#testimonials" className="hover:text-primary transition-colors" prefetch={false}>Testimonials</Link>
-          <Link href="#pricing" className="hover:text-primary transition-colors" prefetch={false}>Pricing</Link>
-          <Link href="#faq" className="hover:text-primary transition-colors" prefetch={false}>FAQ</Link>
+          <Link href="#features" className="hover:text-primary transition-all duration-300" prefetch={false}>Features</Link>
+          <Link href="#how-it-works" className="hover:text-primary transition-all duration-300" prefetch={false}>How It Works</Link>
+          <Link href="#testimonials" className="hover:text-primary transition-all duration-300" prefetch={false}>Testimonials</Link>
+          <Link href="#pricing" className="hover:text-primary transition-all duration-300" prefetch={false}>Pricing</Link>
+          <Link href="#faq" className="hover:text-primary transition-all duration-300" prefetch={false}>FAQ</Link>
         </nav>
         <div className="flex items-center gap-4">
           <Button variant="ghost">Log In</Button>
-          <Button asChild>
+          <Button asChild className="transition-transform duration-300 hover:scale-105">
             <Link href="/dashboard">Get Started</Link>
           </Button>
         </div>
@@ -43,7 +43,7 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                  <Button size="lg" asChild>
+                  <Button size="lg" asChild className="transition-transform duration-300 hover:scale-105">
                     <Link href="/dashboard">
                       Start for Free <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
@@ -56,7 +56,7 @@ export default function Home() {
                 height={400}
                 alt="Hero Image"
                 data-ai-hint="website builder interface"
-                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
+                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last shadow-lg"
               />
             </div>
           </div>
@@ -260,7 +260,7 @@ export default function Home() {
                Join hundreds of Ghanaian businesses thriving online with Edwuma Sites.
              </p>
              <div className="mt-6">
-                <Button size="lg" asChild>
+                <Button size="lg" asChild className="transition-transform duration-300 hover:scale-105">
                     <Link href="/dashboard">
                       Start for Free <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
@@ -273,32 +273,32 @@ export default function Home() {
         <div className="container max-w-7xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 text-sm">
           <div className="grid gap-1">
             <h3 className="font-semibold">Company</h3>
-            <Link href="#" prefetch={false}>About Us</Link>
-            <Link href="#" prefetch={false}>Our Team</Link>
-            <Link href="#" prefetch={false}>Contact</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">About Us</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Our Team</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Contact</Link>
           </div>
           <div className="grid gap-1">
             <h3 className="font-semibold">Product</h3>
-            <Link href="#" prefetch={false}>Features</Link>
-            <Link href="#" prefetch={false}>Templates</Link>
-            <Link href="#" prefetch={false}>Pricing</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Features</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Templates</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Pricing</Link>
           </div>
           <div className="grid gap-1">
             <h3 className="font-semibold">Resources</h3>
-            <Link href="#" prefetch={false}>Blog</Link>
-            <Link href="#" prefetch={false}>Support Center</Link>
-            <Link href="#" prefetch={false}>Community</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Blog</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Support Center</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Community</Link>
           </div>
           <div className="grid gap-1">
             <h3 className="font-semibold">Legal</h3>
-            <Link href="#" prefetch={false}>Terms of Service</Link>
-            <Link href="#" prefetch={false}>Privacy Policy</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Terms of Service</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Privacy Policy</Link>
           </div>
           <div className="grid gap-1">
             <h3 className="font-semibold">Connect</h3>
-            <Link href="#" prefetch={false}>Facebook</Link>
-            <Link href="#" prefetch={false}>Instagram</Link>
-            <Link href="#" prefetch={false}>Twitter</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Facebook</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Instagram</Link>
+            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Twitter</Link>
           </div>
         </div>
       </footer>
@@ -308,10 +308,10 @@ export default function Home() {
 
 function HowItWorksStep({ icon, step, title, description }: { icon: React.ReactNode; step: string, title: string; description: string }) {
   return (
-    <div className="grid gap-4 text-center relative">
+    <div className="grid gap-4 text-center relative group">
       <div className="flex justify-center items-center">
         <div className="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-secondary rounded-full h-16 w-16 flex items-center justify-center font-bold text-2xl text-primary/20">{step}</div>
-        <div className="relative z-10 bg-background rounded-full p-4 border shadow-sm">
+        <div className="relative z-10 bg-background rounded-full p-4 border shadow-sm transition-transform duration-300 group-hover:scale-110">
           {icon}
         </div>
       </div>
@@ -325,7 +325,7 @@ function HowItWorksStep({ icon, step, title, description }: { icon: React.ReactN
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
-    <div className="grid gap-1 text-left">
+    <div className="grid gap-1 text-left p-4 rounded-lg hover:bg-background transition-all duration-300">
       <div className="flex items-center gap-4">
         {icon}
         <h3 className="text-xl font-bold font-headline">{title}</h3>
@@ -337,7 +337,7 @@ function FeatureCard({ icon, title, description }: { icon: React.ReactNode; titl
 
 function TestimonialCard({ quote, name, title, avatarSrc }: { quote: string; name: string; title: string; avatarSrc: string; "data-ai-hint": string; }) {
   return (
-    <Card>
+    <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardContent className="p-6">
         <blockquote className="text-lg font-semibold leading-snug">
           “{quote}”
@@ -359,7 +359,7 @@ function TestimonialCard({ quote, name, title, avatarSrc }: { quote: string; nam
 
 function PricingCard({ planName, price, priceDescription, features, buttonText, isFeatured = false }: { planName: string; price: string; priceDescription: string; features: string[]; buttonText: string; isFeatured?: boolean; }) {
   return (
-    <Card className={cn("flex flex-col", isFeatured && "border-primary ring-2 ring-primary")}>
+    <Card className={cn("flex flex-col transition-all duration-300 hover:shadow-2xl hover:scale-105", isFeatured && "border-primary ring-2 ring-primary shadow-xl")}>
        <CardHeader className="text-center">
         <CardTitle className="text-2xl font-bold font-headline">{planName}</CardTitle>
         <p className="text-4xl font-extrabold">{price}</p>
@@ -374,7 +374,7 @@ function PricingCard({ planName, price, priceDescription, features, buttonText, 
             </li>
           ))}
         </ul>
-        <Button className="w-full" variant={isFeatured ? 'default' : 'outline'}>{buttonText}</Button>
+        <Button className="w-full transition-transform duration-300 hover:scale-105" variant={isFeatured ? 'default' : 'outline'}>{buttonText}</Button>
       </CardContent>
     </Card>
   );

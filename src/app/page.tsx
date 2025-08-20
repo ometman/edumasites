@@ -1,3 +1,193 @@
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ArrowRight, LayoutGrid, Paintbrush, Smartphone, Sparkles, Wind } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex flex-col min-h-screen">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <Link href="#" className="flex items-center gap-2" prefetch={false}>
+          <Wind className="h-6 w-6 text-primary" />
+          <span className="font-bold text-lg">Obroni Sites</span>
+        </Link>
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <Link href="#features" className="hover:text-primary transition-colors" prefetch={false}>Features</Link>
+          <Link href="#testimonials" className="hover:text-primary transition-colors" prefetch={false}>Testimonials</Link>
+          <Link href="#pricing" className="hover:text-primary transition-colors" prefetch={false}>Pricing</Link>
+        </nav>
+        <div className="flex items-center gap-4">
+          <Button variant="ghost">Log In</Button>
+          <Button asChild>
+            <Link href="/dashboard">Get Started</Link>
+          </Button>
+        </div>
+      </header>
+      <main className="flex-1">
+        <section className="py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+              <div className="flex flex-col justify-center space-y-4">
+                <div className="space-y-2">
+                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
+                    Build Your Website in Clicks. Shine Online in Ghana.
+                  </h1>
+                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                    Obroni Sites empowers Ghanaian businesses to create professional, mobile-friendly websites with zero technical skills. Start with a beautiful template, customize it, and get online today.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                  <Button size="lg" asChild>
+                    <Link href="/dashboard">
+                      Start for Free <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+              <Image
+                src="https://placehold.co/600x400.png"
+                width={600}
+                height={400}
+                alt="Hero Image"
+                data-ai-hint="website builder interface"
+                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
+              />
+            </div>
+          </div>
+        </section>
+        <section id="features" className="py-12 md:py-24 lg:py-32 bg-secondary">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Key Features</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Everything You Need to Succeed Online</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Our platform is packed with features designed specifically for the needs of Ghanaian SMEs.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-2 mt-12">
+              <FeatureCard
+                icon={<Paintbrush className="h-8 w-8 text-primary" />}
+                title="Intuitive Visual Editor"
+                description="No code, no problem. Our drag-and-drop editor makes building your website as easy as creating a presentation."
+              />
+              <FeatureCard
+                icon={<LayoutGrid className="h-8 w-8 text-primary" />}
+                title="Localized Templates"
+                description="Choose from a library of beautiful templates designed for Ghanaian businesses, from fashion boutiques to consultants."
+              />
+              <FeatureCard
+                icon={<Smartphone className="h-8 w-8 text-primary" />}
+                title="Mobile Money Ready"
+                description="Easily accept payments through MTN Mobile Money, Vodafone Cash, and more with our seamless e-commerce integration."
+              />
+              <FeatureCard
+                icon={<Sparkles className="h-8 w-8 text-primary" />}
+                title="AI-Powered SEO"
+                description="Get found on Google. Our AI automatically generates SEO-friendly titles and descriptions for your business."
+              />
+            </div>
+          </div>
+        </section>
+        <section id="testimonials" className="py-12 md:py-24 lg:py-32">
+          <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
+            <div className="space-y-3">
+              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">
+                Loved by Ghanaian Entrepreneurs
+              </h2>
+              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Hear what our customers have to say about their experience with Obroni Sites.
+              </p>
+            </div>
+            <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-8 pt-8">
+              <TestimonialCard
+                quote="Obroni Sites made it so simple to get my boutique online. I had my website up and running in one afternoon, and I'm already getting new customers!"
+                name="Adwoa Mensah"
+                title="Owner, Adwoa's Fashion"
+                avatarSrc="https://placehold.co/100x100.png"
+                data-ai-hint="smiling woman"
+              />
+              <TestimonialCard
+                quote="As a consultant, having a professional website is crucial. The AI SEO tool is a game-changer. I'm ranking higher on Google and getting more leads than ever."
+                name="Kofi Annan Jr."
+                title="Business Consultant"
+                avatarSrc="https://placehold.co/100x100.png"
+                data-ai-hint="professional man"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="bg-secondary p-6 md:py-12 w-full">
+        <div className="container max-w-7xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 text-sm">
+          <div className="grid gap-1">
+            <h3 className="font-semibold">Company</h3>
+            <Link href="#" prefetch={false}>About Us</Link>
+            <Link href="#" prefetch={false}>Our Team</Link>
+            <Link href="#" prefetch={false}>Contact</Link>
+          </div>
+          <div className="grid gap-1">
+            <h3 className="font-semibold">Product</h3>
+            <Link href="#" prefetch={false}>Features</Link>
+            <Link href="#" prefetch={false}>Templates</Link>
+            <Link href="#" prefetch={false}>Pricing</Link>
+          </div>
+          <div className="grid gap-1">
+            <h3 className="font-semibold">Resources</h3>
+            <Link href="#" prefetch={false}>Blog</Link>
+            <Link href="#" prefetch={false}>Support Center</Link>
+            <Link href="#" prefetch={false}>Community</Link>
+          </div>
+          <div className="grid gap-1">
+            <h3 className="font-semibold">Legal</h3>
+            <Link href="#" prefetch={false}>Terms of Service</Link>
+            <Link href="#" prefetch={false}>Privacy Policy</Link>
+          </div>
+          <div className="grid gap-1">
+            <h3 className="font-semibold">Connect</h3>
+            <Link href="#" prefetch={false}>Facebook</Link>
+            <Link href="#" prefetch={false}>Instagram</Link>
+            <Link href="#" prefetch={false}>Twitter</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
+  return (
+    <div className="grid gap-1 text-left">
+      <div className="flex items-center gap-4">
+        {icon}
+        <h3 className="text-xl font-bold font-headline">{title}</h3>
+      </div>
+      <p className="text-muted-foreground">{description}</p>
+    </div>
+  );
+}
+
+function TestimonialCard({ quote, name, title, avatarSrc }: { quote: string; name: string; title: string; avatarSrc: string; "data-ai-hint": string; }) {
+  return (
+    <Card>
+      <CardContent className="p-6">
+        <blockquote className="text-lg font-semibold leading-snug">
+          “{quote}”
+        </blockquote>
+        <div className="flex items-center gap-4 mt-4">
+          <Avatar>
+            <AvatarImage src={avatarSrc} />
+            <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="font-semibold">{name}</p>
+            <p className="text-sm text-muted-foreground">{title}</p>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
 }

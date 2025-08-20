@@ -1,9 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowRight, LayoutGrid, Paintbrush, Smartphone, Sparkles, Wind } from 'lucide-react';
+import { ArrowRight, Check, LayoutGrid, Paintbrush, Smartphone, Sparkles, Wind } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
   return (
@@ -120,6 +121,58 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section id="pricing" className="py-12 md:py-24 lg:py-32 bg-secondary">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Pricing</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Simple, Transparent Pricing</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Choose a plan that works for you. All plans include our core features.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-center gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 mt-12">
+               <PricingCard
+                planName="Starter"
+                price="Free"
+                priceDescription="For personal projects"
+                features={[
+                  "1 Website",
+                  "AI SEO Tools",
+                  "Localized Templates",
+                  "Community Support",
+                ]}
+                buttonText="Get Started"
+              />
+              <PricingCard
+                planName="Pro"
+                price="GH₵ 50"
+                priceDescription="/month"
+                features={[
+                  "3 Websites",
+                  "AI SEO Tools",
+                  "Mobile Money Payments",
+                  "Email Support",
+                ]}
+                buttonText="Choose Pro"
+                isFeatured={true}
+              />
+              <PricingCard
+                planName="Business"
+                price="GH₵ 150"
+                priceDescription="/month"
+                features={[
+                  "Unlimited Websites",
+                  "Custom Domain",
+                  "Advanced Analytics",
+                  "Priority Support",
+                ]}
+                buttonText="Contact Sales"
+              />
+            </div>
+          </div>
+        </section>
       </main>
       <footer className="bg-secondary p-6 md:py-12 w-full">
         <div className="container max-w-7xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 text-sm">
@@ -187,6 +240,29 @@ function TestimonialCard({ quote, name, title, avatarSrc }: { quote: string; nam
             <p className="text-sm text-muted-foreground">{title}</p>
           </div>
         </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function PricingCard({ planName, price, priceDescription, features, buttonText, isFeatured = false }: { planName: string; price: string; priceDescription: string; features: string[]; buttonText: string; isFeatured?: boolean; }) {
+  return (
+    <Card className={cn("flex flex-col", isFeatured && "border-primary ring-2 ring-primary")}>
+       <CardHeader className="text-center">
+        <CardTitle className="text-2xl font-bold font-headline">{planName}</CardTitle>
+        <p className="text-4xl font-extrabold">{price}</p>
+        <p className="text-muted-foreground">{priceDescription}</p>
+      </CardHeader>
+      <CardContent className="flex-1 flex flex-col justify-between">
+        <ul className="space-y-3 mb-6">
+          {features.map((feature) => (
+            <li key={feature} className="flex items-center gap-2">
+              <Check className="h-5 w-5 text-primary" />
+              <span className="text-muted-foreground">{feature}</span>
+            </li>
+          ))}
+        </ul>
+        <Button className="w-full" variant={isFeatured ? 'default' : 'outline'}>{buttonText}</Button>
       </CardContent>
     </Card>
   );

@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { ArrowRight, Check, LayoutGrid, Paintbrush, Smartphone, Sparkles, Wind, Target, Palette, Rocket } from 'lucide-react';
+import { ArrowRight, Check, LayoutGrid, Paintbrush, Smartphone, Sparkles, Wind, Target, Palette, Rocket, Annoyed, PartyPopper } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -13,7 +13,7 @@ export default function Home() {
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between border-b">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
           <Wind className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg">Edwuma Sites</span>
+          <span className="font-bold text-lg">Obroni Sites</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           <Link href="#features" className="hover:text-primary transition-all duration-300" prefetch={false}>Features</Link>
@@ -36,10 +36,10 @@ export default function Home() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
-                    Build Your Website in Clicks. Shine Online in Ghana.
+                    Get Your Business Online in Ghana. Fast. Easy.
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    Edwuma Sites empowers Ghanaian businesses to create professional, mobile-friendly websites with zero technical skills. Start with a beautiful template, customize it, and get online today.
+                    Obroni Sites empowers Ghanaian businesses to create professional, mobile-friendly websites with zero technical skills. Start with a beautiful template, customize it, and get online today.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
@@ -58,6 +58,37 @@ export default function Home() {
                 data-ai-hint="website builder interface"
                 className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last shadow-lg"
               />
+            </div>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-24 lg:py-32 bg-secondary">
+          <div className="container px-4 md:px-6">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="space-y-4">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">The Problem</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">Struggling to Get Your Business Online?</h2>
+                <p className="text-muted-foreground">
+                  You know you need a website, but the process seems complicated and expensive. You don't have time to learn code, and hiring a developer costs too much. You're worried about hidden costs and a lack of local support.
+                </p>
+                <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex items-start gap-2"><Annoyed className="h-5 w-5 mt-1 text-destructive" /> <span>Web development is complex and time-consuming.</span></li>
+                    <li className="flex items-start gap-2"><Annoyed className="h-5 w-5 mt-1 text-destructive" /> <span>Hiring professionals is expensive for a small business.</span></li>
+                    <li className="flex items-start gap-2"><Annoyed className="h-5 w-5 mt-1 text-destructive" /> <span>Lack of digital skills feels like a major barrier.</span></li>
+                </ul>
+              </div>
+               <div className="space-y-4">
+                <div className="inline-block rounded-lg bg-primary/20 text-primary-foreground px-3 py-1 text-sm">The Solution</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">Your All-in-One Website Solution.</h2>
+                <p className="text-muted-foreground">
+                  Obroni Sites is the simple, empowering answer. We provide an all-in-one platform designed specifically for Ghanaian entrepreneurs. Get a beautiful, professional website in just a few clicks, with no technical skills needed.
+                </p>
+                 <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex items-start gap-2"><PartyPopper className="h-5 w-5 mt-1 text-primary" /> <span>Launch your website in minutes, not months.</span></li>
+                    <li className="flex items-start gap-2"><PartyPopper className="h-5 w-5 mt-1 text-primary" /> <span>No coding required with our easy visual editor.</span></li>
+                    <li className="flex items-start gap-2"><PartyPopper className="h-5 w-5 mt-1 text-primary" /> <span>Transparent pricing with hosting, domain, and local support included.</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -121,7 +152,7 @@ export default function Home() {
               <FeatureCard
                 icon={<Smartphone className="h-8 w-8 text-primary" />}
                 title="Mobile Money Ready"
-                description="Easily accept payments through MTN Mobile Money, Vodafone Cash, and more with our seamless e-commerce integration."
+                description="Easily accept payments through MTN Mobile Money (MoMo), Vodafone Cash, and more with our seamless e-commerce integration."
               />
               <FeatureCard
                 icon={<Sparkles className="h-8 w-8 text-primary" />}
@@ -138,12 +169,12 @@ export default function Home() {
                 Loved by Ghanaian Entrepreneurs
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Hear what our customers have to say about their experience with Edwuma Sites.
+                Hear what our customers have to say about their experience with Obroni Sites.
               </p>
             </div>
             <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-8 pt-8">
               <TestimonialCard
-                quote="Edwuma Sites made it so simple to get my boutique online. I had my website up and running in one afternoon, and I'm already getting new customers!"
+                quote="Obroni Sites made it so simple to get my boutique online. I had my website up and running in one afternoon, and I'm already getting new customers!"
                 name="Adwoa Mensah"
                 title="Owner, Adwoa's Fashion"
                 avatarSrc="https://placehold.co/100x100.png"
@@ -164,9 +195,9 @@ export default function Home() {
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Pricing</div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Simple, Transparent Pricing</h2>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Simple, Transparent Pricing. No Hidden Costs.</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Choose a plan that works for you. All plans include our core features.
+                  Choose a plan that works for you. All plans include our core features, hosting, and local support.
                 </p>
               </div>
             </div>
@@ -190,7 +221,7 @@ export default function Home() {
                 features={[
                   "3 Websites",
                   "AI SEO Tools",
-                  "Mobile Money Payments",
+                  "Mobile Money (MoMo) Payments",
                   "Email Support",
                 ]}
                 buttonText="Choose Pro"
@@ -237,7 +268,7 @@ export default function Home() {
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-3">
-                  <AccordionTrigger>How do I accept Mobile Money payments?</AccordionTrigger>
+                  <AccordionTrigger>How do I accept Mobile Money (MoMo) payments?</AccordionTrigger>
                   <AccordionContent>
                     On our Pro and Business plans, you can easily integrate with popular Ghanaian payment gateways to accept Mobile Money and card payments directly on your site.
                   </AccordionContent>
@@ -245,7 +276,7 @@ export default function Home() {
                 <AccordionItem value="item-4">
                   <AccordionTrigger>What if I need help?</AccordionTrigger>
                   <AccordionContent>
-                    We offer community support on our free plan, and dedicated email and priority support on our paid plans. We're here to help you succeed!
+                    We offer community support on our free plan, and dedicated email and priority support on our paid plans. We're a local team, here to help you succeed!
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -257,7 +288,7 @@ export default function Home() {
           <div className="container text-center">
              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Ready to Build Your Online Presence?</h2>
              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed mt-4">
-               Join hundreds of Ghanaian businesses thriving online with Edwuma Sites.
+               Join hundreds of Ghanaian businesses thriving online with Obroni Sites.
              </p>
              <div className="mt-6">
                 <Button size="lg" asChild className="transition-transform duration-300 hover:scale-105">
@@ -335,7 +366,7 @@ function FeatureCard({ icon, title, description }: { icon: React.ReactNode; titl
   );
 }
 
-function TestimonialCard({ quote, name, title, avatarSrc }: { quote: string; name: string; title: string; avatarSrc: string; "data-ai-hint": string; }) {
+function TestimonialCard({ quote, name, title, avatarSrc, 'data-ai-hint': dataAiHint }: { quote: string; name: string; title: string; avatarSrc: string; "data-ai-hint": string; }) {
   return (
     <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardContent className="p-6">
@@ -344,7 +375,7 @@ function TestimonialCard({ quote, name, title, avatarSrc }: { quote: string; nam
         </blockquote>
         <div className="flex items-center gap-4 mt-4">
           <Avatar>
-            <AvatarImage src={avatarSrc} />
+            <AvatarImage src={avatarSrc} data-ai-hint={dataAiHint} />
             <AvatarFallback>{name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>

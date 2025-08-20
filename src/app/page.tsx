@@ -12,7 +12,7 @@ export default function Home() {
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
           <Wind className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg">Obroni Sites</span>
+          <span className="font-bold text-lg">Edwuma Sites</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           <Link href="#features" className="hover:text-primary transition-colors" prefetch={false}>Features</Link>
@@ -36,7 +36,7 @@ export default function Home() {
                     Build Your Website in Clicks. Shine Online in Ghana.
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    Obroni Sites empowers Ghanaian businesses to create professional, mobile-friendly websites with zero technical skills. Start with a beautiful template, customize it, and get online today.
+                    Edwuma Sites empowers Ghanaian businesses to create professional, mobile-friendly websites with zero technical skills. Start with a beautiful template, customize it, and get online today.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
@@ -100,12 +100,12 @@ export default function Home() {
                 Loved by Ghanaian Entrepreneurs
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Hear what our customers have to say about their experience with Obroni Sites.
+                Hear what our customers have to say about their experience with Edwuma Sites.
               </p>
             </div>
             <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-8 pt-8">
               <TestimonialCard
-                quote="Obroni Sites made it so simple to get my boutique online. I had my website up and running in one afternoon, and I'm already getting new customers!"
+                quote="Edwuma Sites made it so simple to get my boutique online. I had my website up and running in one afternoon, and I'm already getting new customers!"
                 name="Adwoa Mensah"
                 title="Owner, Adwoa's Fashion"
                 avatarSrc="https://placehold.co/100x100.png"

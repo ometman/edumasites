@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Obroni Sites',
+  title: 'Edwuma Sites',
   description: 'Build Your Website in Clicks. Shine Online in Ghana.',
 };
 

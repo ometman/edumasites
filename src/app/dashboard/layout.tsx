@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Sidebar,
   SidebarContent,
@@ -22,12 +24,25 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const navItems = [
+  { href: "/dashboard", icon: Home, label: "Home", tooltip: "Home" },
+  { href: "/dashboard/editor", icon: Palette, label: "Editor", tooltip: "Editor" },
+  { href: "/dashboard/templates", icon: LayoutTemplate, label: "Templates", tooltip: "Templates" },
+  { href: "/dashboard/domain", icon: Globe, label: "Domain", tooltip: "Domain" },
+  { href: "/dashboard/analytics", icon: BarChart3, label: "Analytics", tooltip: "Analytics" },
+  { href: "/dashboard/seo", icon: Sparkles, label: "SEO Tools", tooltip: "SEO Tools" },
+  { href: "/dashboard/settings", icon: Settings, label: "Settings", tooltip: "Settings" },
+];
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+
   return (
     <SidebarProvider>
       <Sidebar side="left" variant="sidebar" collapsible="icon">
@@ -38,48 +53,16 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Home" isActive>
-                <Home />
-                <span>Home</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Editor">
-                <Palette />
-                <span>Editor</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Templates">
-                <LayoutTemplate />
-                <span>Templates</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Domain">
-                <Globe />
-                <span>Domain</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Analytics">
-                <BarChart3 />
-                <span>Analytics</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="SEO Tools">
-                <Sparkles />
-                <span>SEO Tools</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Settings">
-                <Settings />
-                <span>Settings</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {navItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <Link href={item.href}>
+                  <SidebarMenuButton tooltip={item.tooltip} isActive={pathname === item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            ))}
           </SidebarMenu>
         </SidebarContent>
       </Sidebar>

@@ -1,7 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowRight, Check, LayoutGrid, Paintbrush, Smartphone, Sparkles, Wind } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { ArrowRight, Check, LayoutGrid, Paintbrush, Smartphone, Sparkles, Wind, Target, Palette, Rocket } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -16,8 +17,10 @@ export default function Home() {
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           <Link href="#features" className="hover:text-primary transition-colors" prefetch={false}>Features</Link>
+          <Link href="#how-it-works" className="hover:text-primary transition-colors" prefetch={false}>How It Works</Link>
           <Link href="#testimonials" className="hover:text-primary transition-colors" prefetch={false}>Testimonials</Link>
           <Link href="#pricing" className="hover:text-primary transition-colors" prefetch={false}>Pricing</Link>
+          <Link href="#faq" className="hover:text-primary transition-colors" prefetch={false}>FAQ</Link>
         </nav>
         <div className="flex items-center gap-4">
           <Button variant="ghost">Log In</Button>
@@ -58,6 +61,41 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section id="how-it-works" className="py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">How It Works</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Get Your Website Live in 3 Simple Steps</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Creating your online presence has never been easier.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-3 md:gap-12 mt-12">
+              <HowItWorksStep
+                icon={<Target className="h-10 w-10 text-primary" />}
+                step="1"
+                title="Choose a Template"
+                description="Select a professionally designed template that fits your business."
+              />
+              <HowItWorksStep
+                icon={<Palette className="h-10 w-10 text-primary" />}
+                step="2"
+                title="Customize Your Site"
+                description="Use our simple visual editor to add your text, images, and brand colors."
+              />
+              <HowItWorksStep
+                icon={<Rocket className="h-10 w-10 text-primary" />}
+                step="3"
+                title="Publish &amp; Grow"
+                description="Launch your website with one click and start attracting customers online."
+              />
+            </div>
+          </div>
+        </section>
+
         <section id="features" className="py-12 md:py-24 lg:py-32 bg-secondary">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -173,8 +211,65 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section id="faq" className="py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Frequently Asked Questions</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Have questions? We have answers.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto max-w-3xl w-full mt-12">
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger>Can I use my own domain name?</AccordionTrigger>
+                  <AccordionContent>
+                    Yes, you can connect your own custom domain on our Business plan. If you don't have one, you can purchase one through us.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-2">
+                  <AccordionTrigger>Do I need any technical skills?</AccordionTrigger>
+                  <AccordionContent>
+                    Not at all! Our platform is designed for everyone. The intuitive drag-and-drop editor makes it easy to build a beautiful website without writing a single line of code.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-3">
+                  <AccordionTrigger>How do I accept Mobile Money payments?</AccordionTrigger>
+                  <AccordionContent>
+                    On our Pro and Business plans, you can easily integrate with popular Ghanaian payment gateways to accept Mobile Money and card payments directly on your site.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-4">
+                  <AccordionTrigger>What if I need help?</AccordionTrigger>
+                  <AccordionContent>
+                    We offer community support on our free plan, and dedicated email and priority support on our paid plans. We're here to help you succeed!
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-24 lg:py-32 bg-secondary">
+          <div className="container text-center">
+             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Ready to Build Your Online Presence?</h2>
+             <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed mt-4">
+               Join hundreds of Ghanaian businesses thriving online with Edwuma Sites.
+             </p>
+             <div className="mt-6">
+                <Button size="lg" asChild>
+                    <Link href="/dashboard">
+                      Start for Free <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+             </div>
+          </div>
+        </section>
       </main>
-      <footer className="bg-secondary p-6 md:py-12 w-full">
+      <footer className="bg-background p-6 md:py-12 w-full border-t">
         <div className="container max-w-7xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 text-sm">
           <div className="grid gap-1">
             <h3 className="font-semibold">Company</h3>
@@ -207,6 +302,23 @@ export default function Home() {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function HowItWorksStep({ icon, step, title, description }: { icon: React.ReactNode; step: string, title: string; description: string }) {
+  return (
+    <div className="grid gap-4 text-center relative">
+      <div className="flex justify-center items-center">
+        <div className="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-secondary rounded-full h-16 w-16 flex items-center justify-center font-bold text-2xl text-primary/20">{step}</div>
+        <div className="relative z-10 bg-background rounded-full p-4 border shadow-sm">
+          {icon}
+        </div>
+      </div>
+      <div className="grid gap-1">
+        <h3 className="text-xl font-bold font-headline">{title}</h3>
+        <p className="text-muted-foreground">{description}</p>
+      </div>
     </div>
   );
 }

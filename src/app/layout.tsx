@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Poppins } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'Obroni Sites',
-  description: 'Build Your Website in Clicks. Shine Online in Ghana.',
+  title: 'Edwuma Sites',
+  description: 'Elegant Websites for Creatives. Made Simple.',
 };
 
 const poppins = Poppins({

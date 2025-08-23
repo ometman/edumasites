@@ -1,45 +1,45 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { Eye, CheckCircle } from "lucide-react";
 
 const templates = [
   {
-    name: "Modern Boutique",
-    category: "Fashion",
+    name: "Modern Portfolio",
+    category: "Portfolio",
     imageUrl: "https://placehold.co/600x400.png",
-    hint: "fashion boutique"
+    hint: "minimalist portfolio"
   },
   {
-    name: "Corporate Consultant",
-    category: "Business",
+    name: "Elegant Photography",
+    category: "Photography",
     imageUrl: "https://placehold.co/600x400.png",
-    hint: "corporate business"
+    hint: "photography website"
   },
   {
-    name: "Artisan Bakery",
-    category: "Food",
+    name: "Creative Studio",
+    category: "Agency",
     imageUrl: "https://placehold.co/600x400.png",
-    hint: "bakery interior"
+    hint: "design agency"
   },
   {
-    name: "Creative Portfolio",
+    name: "Artisan Showcase",
     category: "Portfolio",
     imageUrl: "https://placehold.co/600x400.png",
     hint: "art portfolio"
   },
   {
-    name: "Digital Agency",
-    category: "Services",
+    name: "Designer's Folio",
+    category: "Portfolio",
     imageUrl: "https://placehold.co/600x400.png",
-    hint: "tech agency"
+    hint: "graphic design"
   },
   {
-    name: "Local Restaurant",
-    category: "Food",
+    name: "Filmmaker's Reel",
+    category: "Videography",
     imageUrl: "https://placehold.co/600x400.png",
-    hint: "restaurant interior"
+    hint: "film portfolio"
   },
 ];
 
@@ -47,13 +47,13 @@ export default function TemplatesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Choose a Template</h1>
-        <p className="text-muted-foreground">Select a starting point for your new website.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Website Templates</h1>
+        <p className="text-muted-foreground">Choose a professionally designed starting point for your website.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {templates.map((template) => (
-          <Card key={template.name} className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-            <CardHeader className="p-0">
+          <Card key={template.name} className="overflow-hidden transition-all duration-300 hover:shadow-xl group">
+            <CardHeader className="p-0 relative">
               <Image
                 src={template.imageUrl}
                 alt={template.name}
@@ -62,21 +62,23 @@ export default function TemplatesPage() {
                 data-ai-hint={template.hint}
                 className="w-full h-auto object-cover"
               />
+              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+                  <Button variant="secondary">
+                    <Eye className="mr-2 h-4 w-4" />
+                    Preview
+                  </Button>
+                  <Button>
+                    <CheckCircle className="mr-2 h-4 w-4" />
+                    Select
+                  </Button>
+              </div>
             </CardHeader>
             <CardContent className="p-4">
-                <Badge variant="secondary" className="mb-2">{template.category}</Badge>
-                <h3 className="font-bold text-lg">{template.name}</h3>
+                <div className="flex justify-between items-center">
+                    <h3 className="font-bold text-lg">{template.name}</h3>
+                    <Badge variant="outline">{template.category}</Badge>
+                </div>
             </CardContent>
-            <CardFooter className="p-4 pt-0 flex justify-end gap-2">
-              <Button variant="outline">
-                <Eye className="mr-2 h-4 w-4" />
-                Preview
-              </Button>
-              <Button>
-                <CheckCircle className="mr-2 h-4 w-4" />
-                Select
-              </Button>
-            </CardFooter>
           </Card>
         ))}
       </div>

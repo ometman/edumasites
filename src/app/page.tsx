@@ -11,21 +11,20 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between border-b">
-        <Link href="#" className="flex items-center gap-2" prefetch={false}>
+        <Link href="/" className="flex items-center gap-2" prefetch={false}>
           <Wind className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg">Obroni Sites</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           <Link href="#features" className="hover:text-primary transition-all duration-300" prefetch={false}>Features</Link>
-          <Link href="#templates" className="hover:text-primary transition-all duration-300" prefetch={false}>Templates</Link>
+          <Link href="/templates" className="hover:text-primary transition-all duration-300" prefetch={false}>Templates</Link>
           <Link href="#testimonials" className="hover:text-primary transition-all duration-300" prefetch={false}>Testimonials</Link>
           <Link href="#pricing" className="hover:text-primary transition-all duration-300" prefetch={false}>Pricing</Link>
-          <Link href="/dashboard/contact" className="hover:text-primary transition-all duration-300" prefetch={false}>Contact</Link>
+          <Link href="/contact" className="hover:text-primary transition-all duration-300" prefetch={false}>Contact</Link>
         </nav>
         <div className="flex items-center gap-4">
-          <Button variant="ghost">Log In</Button>
           <Button asChild className="transition-transform duration-300 hover:scale-105">
-            <Link href="/dashboard">Get Started</Link>
+            <Link href="/templates">Get Started</Link>
           </Button>
         </div>
       </header>
@@ -44,7 +43,7 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Button size="lg" asChild className="transition-transform duration-300 hover:scale-105">
-                    <Link href="#templates">
+                    <Link href="/templates">
                       Browse Templates <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
@@ -161,7 +160,7 @@ export default function Home() {
               </div>
               <div className="mt-6">
                 <Button size="lg" asChild className="transition-transform duration-300 hover:scale-105">
-                    <Link href="/dashboard/templates">
+                    <Link href="/templates">
                       Explore All Templates <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                 </Button>
@@ -289,7 +288,7 @@ export default function Home() {
              </p>
              <div className="mt-6">
                 <Button size="lg" asChild className="transition-transform duration-300 hover:scale-105">
-                    <Link href="/dashboard/templates">
+                    <Link href="/templates">
                       Browse Templates <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
@@ -303,13 +302,13 @@ export default function Home() {
             <h3 className="font-semibold">Company</h3>
             <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">About Us</Link>
             <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Our Team</Link>
-            <Link href="/dashboard/contact" prefetch={false} className="hover:text-primary transition-all duration-300">Contact</Link>
+            <Link href="/contact" prefetch={false} className="hover:text-primary transition-all duration-300">Contact</Link>
           </div>
           <div className="grid gap-1">
             <h3 className="font-semibold">Product</h3>
-            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Features</Link>
-            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Templates</Link>
-            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Pricing</Link>
+            <Link href="#features" prefetch={false} className="hover:text-primary transition-all duration-300">Features</Link>
+            <Link href="/templates" prefetch={false} className="hover:text-primary transition-all duration-300">Templates</Link>
+            <Link href="#pricing" prefetch={false} className="hover:text-primary transition-all duration-300">Pricing</Link>
           </div>
           <div className="grid gap-1">
             <h3 className="font-semibold">Resources</h3>
@@ -385,7 +384,7 @@ function TestimonialCard({ quote, name, title, avatarSrc, 'data-ai-hint': dataAi
 function PricingCard({ planName, price, priceDescription, features, buttonText, isFeatured = false }: { planName: string; price: string; priceDescription: string; features: string[]; buttonText: string; isFeatured?: boolean; }) {
   return (
     <Card className={cn("flex flex-col w-full max-w-sm transition-all duration-300 hover:shadow-2xl hover:scale-105", isFeatured && "border-primary ring-2 ring-primary shadow-xl")}>
-       <CardHeader className="text-center">
+       <CardHeader>
         <CardTitle className="text-2xl font-bold font-headline">{planName}</CardTitle>
         <p className="text-4xl font-extrabold">{price}</p>
         <p className="text-muted-foreground">{priceDescription}</p>

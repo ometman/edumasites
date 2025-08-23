@@ -20,6 +20,7 @@ export default function Home() {
           <Link href="#templates" className="hover:text-primary transition-all duration-300" prefetch={false}>Templates</Link>
           <Link href="#testimonials" className="hover:text-primary transition-all duration-300" prefetch={false}>Testimonials</Link>
           <Link href="#pricing" className="hover:text-primary transition-all duration-300" prefetch={false}>Pricing</Link>
+          <Link href="/dashboard/contact" className="hover:text-primary transition-all duration-300" prefetch={false}>Contact</Link>
         </nav>
         <div className="flex items-center gap-4">
           <Button variant="ghost">Log In</Button>

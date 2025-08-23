@@ -302,7 +302,7 @@ export default function Home() {
             <h3 className="font-semibold">Company</h3>
             <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">About Us</Link>
             <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Our Team</Link>
-            <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Contact</Link>
+            <Link href="/dashboard/contact" prefetch={false} className="hover:text-primary transition-all duration-300">Contact</Link>
           </div>
           <div className="grid gap-1">
             <h3 className="font-semibold">Product</h3>

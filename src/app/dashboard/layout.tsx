@@ -17,7 +17,7 @@ import {
   Settings,
   Wind,
   Home,
-  LifeBuoy,
+  Mail,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,7 +26,7 @@ import { Button } from "@/components/ui/button";
 const navItems = [
   { href: "/dashboard", icon: Home, label: "Home", tooltip: "Home" },
   { href: "/dashboard/templates", icon: LayoutTemplate, label: "Templates", tooltip: "Templates" },
-  { href: "/dashboard/support", icon: LifeBuoy, label: "Support", tooltip: "Support" },
+  { href: "/dashboard/contact", icon: Mail, label: "Contact", tooltip: "Contact" },
   { href: "/dashboard/settings", icon: Settings, label: "Settings", tooltip: "Settings" },
 ];
 

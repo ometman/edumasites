@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { PT_Sans } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'Obroni Sites',
+  title: 'Adwuma Sites',
   description: 'Elegant Websites for Creatives. Made Simple.',
 };
 

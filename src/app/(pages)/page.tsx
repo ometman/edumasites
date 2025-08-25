@@ -1,3 +1,4 @@
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -10,6 +11,13 @@ import {
   Rocket,
   Wind,
 } from 'lucide-react';
+import { Poppins } from 'next/font/google';
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-poppins',
+});
 
 function HowItWorksStep({
   icon,
@@ -116,7 +124,7 @@ function PricingCard({
       className={`flex flex-col ${isFeatured ? 'border-primary shadow-lg scale-105' : ''}`}
     >
       <CardHeader className="p-6">
-        <h3 className="text-xl font-bold font-headline">{planName}</h3>
+        <CardTitle className="text-xl font-bold font-headline">{planName}</CardTitle>
         <p className="text-4xl font-bold">{price}</p>
         <p className="text-muted-foreground">{priceDescription}</p>
       </CardHeader>
@@ -170,7 +178,7 @@ export default function Home() {
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
             <div className="flex flex-col justify-center space-y-4">
               <div className="space-y-2">
-                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
+                <h1 className={`${poppins.variable} text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline`}>
                   Elegant Websites for Creatives. Made Simple.
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">
@@ -192,7 +200,7 @@ export default function Home() {
               </div>
             </div>
             <Image
-              src="https://placehold.co/600x400.png"
+              src="https://picsum.photos/600/400"
               width={600}
               height={400}
               alt="Hero Image"
@@ -313,7 +321,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      
       <section id="testimonials" className="py-12 md:py-24 lg:py-32">
         <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
           <div className="space-y-3">
@@ -385,6 +393,49 @@ export default function Home() {
               buttonText="Choose Pro Support"
               isFeatured={true}
             />
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="py-12 md:py-24 lg:py-32">
+        <div className="container px-4 md:px-6 max-w-4xl mx-auto">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
+                Frequently Asked Questions
+              </h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Have questions? We've got answers.
+              </p>
+            </div>
+          </div>
+          <div className="mt-12">
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1">
+                <AccordionTrigger>What do I get when I purchase a template?</AccordionTrigger>
+                <AccordionContent>
+                  You receive the complete website template files, lifetime ownership, and one year of free hosting. We also provide basic setup support to get you started.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2">
+                <AccordionTrigger>Can I customize the template?</AccordionTrigger>
+                <AccordionContent>
+                  Yes! The templates are fully customizable. You can easily change colors, fonts, and layouts to match your brand. If you need help, our support packages offer content integration assistance.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3">
+                <AccordionTrigger>Do I need to know how to code?</AccordionTrigger>
+                <AccordionContent>
+                  Not at all. Our service is designed for everyone, regardless of technical skill. We handle the technical setup, so you can focus on your content and business.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-4">
+                <AccordionTrigger>What is Mobile Money (MoMo) integration?</AccordionTrigger>
+                <AccordionContent>
+                  We can help you integrate popular Ghanaian payment gateways that support Mobile Money, allowing you to easily accept payments from your customers directly on your website.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
       </section>

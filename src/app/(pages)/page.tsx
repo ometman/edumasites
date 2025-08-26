@@ -120,7 +120,7 @@ function PricingCard({
 }) {
   return (
     <Card
-      className={`flex flex-col ${isFeatured ? 'border-primary shadow-lg scale-105' : ''}`}
+      className={`flex flex-col ${isFeatured ? 'border-primary shadow-lg' : ''}`}
     >
       <CardHeader className="p-6">
         <CardTitle className="text-xl font-bold font-headline">{planName}</CardTitle>
@@ -359,38 +359,37 @@ export default function Home() {
                 Pricing
               </div>
               <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
-                Simple, One-Time Pricing.
+                Clear, Transparent Pricing.
               </h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Invest in your online presence. One payment, lifetime
-                ownership.
+                Choose a beautiful template and get online with a simple one-time payment. No hidden fees.
               </p>
             </div>
           </div>
-          <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-2 mt-12 justify-center">
+          <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 mt-12 justify-center">
             <PricingCard
-              planName="Template"
-              price="GH₵ 800"
+              planName="Template License"
+              price="GH₵ 1,200"
               priceDescription="One-time payment"
               features={[
-                'Your Choice of Template',
-                'Lifetime Ownership',
-                '1 Year of Hosting Included',
-                'Basic Setup Support',
+                'Your Choice of Premium Template',
+                'Lifetime Ownership of the Design',
+                'Full Setup & Content Integration',
+                '1 Year of Free Hosting & Domain',
               ]}
-              buttonText="Get Started"
+              buttonText="Browse Templates"
             />
             <PricingCard
-              planName="Template + Support"
-              price="GH₵ 1,500"
-              priceDescription="One-time payment"
+              planName="Support & Maintenance"
+              price="GH₵ 500"
+              priceDescription="Per year (optional)"
               features={[
-                'Everything in Template, plus:',
                 'Priority Email & Chat Support',
-                'Content Integration Assistance',
                 'Annual Website Health Check',
+                'Software Updates & Security',
+                'Minor Content Updates',
               ]}
-              buttonText="Choose Pro Support"
+              buttonText="Add Support"
               isFeatured={true}
             />
           </div>

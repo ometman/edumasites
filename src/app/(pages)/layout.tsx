@@ -1,3 +1,4 @@
+import { Cart } from '@/components/cart';
 import { Button } from '@/components/ui/button';
 import { Wind } from 'lucide-react';
 import Link from 'next/link';
@@ -22,9 +23,10 @@ export default function PagesLayout({
                     <Link href="/contact" className="hover:text-primary transition-all duration-300" prefetch={false}>Contact</Link>
                 </nav>
                 <div className="flex items-center gap-4">
-                    <Button asChild className="transition-transform duration-300 hover:scale-105">
+                    <Button asChild className="transition-transform duration-300 hover:scale-105 hidden sm:flex">
                         <Link href="/templates">Get Started</Link>
                     </Button>
+                    <Cart />
                 </div>
             </header>
             <main className="flex-1">

@@ -17,7 +17,6 @@ export default function PagesLayout({
                 <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
                     <Link href="/#features" className="hover:text-primary transition-all duration-300" prefetch={false}>Features</Link>
                     <Link href="/templates" className="hover:text-primary transition-all duration-300" prefetch={false}>Templates</Link>
-                    <Link href="/seo-tool" className="hover:text-primary transition-all duration-300" prefetch={false}>SEO Tool</Link>
                     <Link href="/#testimonials" className="hover:text-primary transition-all duration-300" prefetch={false}>Testimonials</Link>
                     <Link href="/#pricing" className="hover:text-primary transition-all duration-300" prefetch={false}>Pricing</Link>
                     <Link href="/contact" className="hover:text-primary transition-all duration-300" prefetch={false}>Contact</Link>
@@ -48,7 +47,6 @@ export default function PagesLayout({
                     <div className="grid gap-1">
                         <h3 className="font-semibold">Resources</h3>
                         <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Blog</Link>
-                        <Link href="/seo-tool" prefetch={false} className="hover:text-primary transition-all duration-300">SEO Tool</Link>
                         <Link href="#" prefetch={false} className="hover:text-primary transition-all duration-300">Community</Link>
                     </div>
                     <div className="grid gap-1">

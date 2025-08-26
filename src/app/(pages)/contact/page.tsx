@@ -12,13 +12,16 @@ import { Suspense, useEffect, useState } from "react";
 function ContactForm() {
   const searchParams = useSearchParams();
   const template = searchParams.get("template");
+  const initialMessage = searchParams.get("message");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    if (template) {
+    if (initialMessage) {
+        setMessage(initialMessage);
+    } else if (template) {
       setMessage(`Hello, I'm interested in purchasing the "${template}" template. Please provide me with the next steps.`);
     }
-  }, [template]);
+  }, [template, initialMessage]);
   
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

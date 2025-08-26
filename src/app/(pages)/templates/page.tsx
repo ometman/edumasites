@@ -4,45 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { Eye, CheckCircle } from "lucide-react";
 import Link from "next/link";
+import { templates } from "@/lib/templates";
 
-const templates = [
-  {
-    name: "Modern Portfolio",
-    category: "Portfolio",
-    imageUrl: "https://picsum.photos/600/400?random=1",
-    hint: "minimalist portfolio"
-  },
-  {
-    name: "Elegant Photography",
-    category: "Photography",
-    imageUrl: "https://picsum.photos/600/400?random=2",
-    hint: "photography website"
-  },
-  {
-    name: "Creative Studio",
-    category: "Agency",
-    imageUrl: "https://picsum.photos/600/400?random=3",
-    hint: "design agency"
-  },
-  {
-    name: "Artisan Showcase",
-    category: "Portfolio",
-    imageUrl: "https://picsum.photos/600/400?random=4",
-    hint: "art portfolio"
-  },
-  {
-    name: "Designer's Folio",
-    category: "Portfolio",
-    imageUrl: "https://picsum.photos/600/400?random=5",
-    hint: "graphic design"
-  },
-  {
-    name: "Filmmaker's Reel",
-    category: "Videography",
-    imageUrl: "https://picsum.photos/600/400?random=6",
-    hint: "film portfolio"
-  },
-];
 
 export default function TemplatesPage() {
   return (
@@ -72,7 +35,7 @@ export default function TemplatesPage() {
                             </Link>
                         </Button>
                         <Button asChild>
-                             <Link href={`/contact?template=${encodeURIComponent(template.name)}`}>
+                             <Link href={`/purchase/${encodeURIComponent(template.slug)}`}>
                                 <CheckCircle className="mr-2 h-4 w-4" />
                                 Select
                             </Link>

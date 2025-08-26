@@ -12,7 +12,7 @@ export default function PagesLayout({
             <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between border-b">
                 <Link href="/" className="flex items-center gap-2" prefetch={false}>
                     <Wind className="h-6 w-6 text-primary" />
-                    <span className="font-bold text-lg">Obroni Sites</span>
+                    <span className="font-bold text-lg">Adwuma Sites</span>
                 </Link>
                 <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
                     <Link href="/#features" className="hover:text-primary transition-all duration-300" prefetch={false}>Features</Link>

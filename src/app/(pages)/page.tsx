@@ -1,6 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +9,6 @@ import {
   LayoutGrid,
   Palette,
   Rocket,
-  Wind,
 } from 'lucide-react';
 import { Poppins } from 'next/font/google';
 
@@ -170,6 +169,7 @@ function CheckIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+import { CardHeader, CardTitle } from '@/components/ui/card';
 export default function Home() {
   return (
     <>
@@ -236,7 +236,7 @@ export default function Home() {
                 Your Professional Website, Simplified.
               </h2>
               <p className="mt-4 max-w-3xl text-muted-foreground md:text-xl/relaxed">
-                Obroni Sites provides beautiful, ready-to-use website templates
+                Adwuma Sites provides beautiful, ready-to-use website templates
                 designed for Ghanaian businesses. We handle the technical side,
                 offer clear, one-time pricing, and integrate essential local
                 tools like MoMo, so you can focus on what you do best—running
@@ -337,14 +337,14 @@ export default function Home() {
               quote="The process was unbelievably simple, and the final result is a website that I'm truly proud of. The support team was fantastic."
               name="Ama Serwaa"
               title="Photographer"
-              avatarSrc="https://picsum.photos/100/100"
+              avatarSrc="https://picsum.photos/100/100?random=7"
               data-ai-hint="smiling woman"
             />
             <TestimonialCard
-              quote="I wanted a high-end look without the high-end price tag. Obroni Sites delivered exactly that. My new portfolio site has already brought in new clients."
+              quote="I wanted a high-end look without the high-end price tag. Adwuma Sites delivered exactly that. My new portfolio site has already brought in new clients."
               name="Kojo Mensah"
               title="Graphic Designer"
-              avatarSrc="https://picsum.photos/100/100"
+              avatarSrc="https://picsum.photos/100/100?random=8"
               data-ai-hint="professional man"
             />
           </div>

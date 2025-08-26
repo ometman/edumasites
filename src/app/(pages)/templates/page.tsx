@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { Eye, CheckCircle } from "lucide-react";
+import Link from "next/link";
 
 const templates = [
   {
@@ -64,13 +65,17 @@ export default function TemplatesPage() {
                         className="w-full h-auto object-cover"
                     />
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-                        <Button variant="secondary">
-                            <Eye className="mr-2 h-4 w-4" />
-                            Preview
+                        <Button asChild variant="secondary">
+                            <Link href={template.imageUrl} target="_blank" rel="noopener noreferrer">
+                                <Eye className="mr-2 h-4 w-4" />
+                                Preview
+                            </Link>
                         </Button>
-                        <Button>
-                            <CheckCircle className="mr-2 h-4 w-4" />
-                            Select
+                        <Button asChild>
+                             <Link href={`/contact?template=${encodeURIComponent(template.name)}`}>
+                                <CheckCircle className="mr-2 h-4 w-4" />
+                                Select
+                            </Link>
                         </Button>
                     </div>
                     </CardHeader>

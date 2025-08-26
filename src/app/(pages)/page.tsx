@@ -337,14 +337,14 @@ export default function Home() {
               quote="The process was unbelievably simple, and the final result is a website that I'm truly proud of. The support team was fantastic."
               name="Ama Serwaa"
               title="Photographer"
-              avatarSrc="https://placehold.co/100x100.png"
+              avatarSrc="https://picsum.photos/100/100"
               data-ai-hint="smiling woman"
             />
             <TestimonialCard
               quote="I wanted a high-end look without the high-end price tag. Obroni Sites delivered exactly that. My new portfolio site has already brought in new clients."
               name="Kojo Mensah"
               title="Graphic Designer"
-              avatarSrc="https://placehold.co/100x100.png"
+              avatarSrc="https://picsum.photos/100/100"
               data-ai-hint="professional man"
             />
           </div>
